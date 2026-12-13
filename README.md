@@ -1,5 +1,9 @@
 # OCLP root patching stops with a build mismatch
 
+> **Original work and credits**
+>
+> **[Dortania and the OpenCore Legacy Patcher contributors](https://github.com/dortania/OpenCore-Legacy-Patcher)** maintain the patcher and its [troubleshooting documentation](https://dortania.github.io/OpenCore-Legacy-Patcher/TROUBLESHOOT-APP.html). This page records one build mismatch case.
+
 I encountered two messages together during post-install root patching.
 
 > SystemVersion.plist build version mismatch: found 12.6 (21G115), expected 26.4.1 (25E253)
