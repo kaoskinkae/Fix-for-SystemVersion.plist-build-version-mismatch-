@@ -1,27 +1,20 @@
-# Fix for "SystemVersion.plist build version mismatch" + "An update is in progress" error in OCLP root patching
+# OCLP root patching stops with a build mismatch
 
-I recently struggled but finally managed to fix after trying again and again.
-For anyone hitting the "SystemVersion.plist build version mismatch" + "An update is in progress" error in OCLP root patching:
+I encountered two messages together during post-install root patching.
 
-1.	Boot into safe mode (via OpenCore picker: hold Shift + Enter).
-   
-2.	Open Terminal and run:
+> SystemVersion.plist build version mismatch: found 12.6 (21G115), expected 26.4.1 (25E253)
+>
+> An update is in progress
 
-**"sudo rm -rf /System/Library/AssetsV2/com_apple_MobileAsset_MacSoftwareUpdate/*"**
+## Check the update state first
 
-**"sudo rm -rf  /System/Volumes/Update/*"**
+1. Record your patcher name and version. Check the running system with `sw_vers` and compare the build with the error.
+2. Open **System Settings → General → Software Update**. If an installation is underway, let it finish before retrying.
+3. If the mismatch persists, back up your data and follow [Dortania’s troubleshooting guide](https://dortania.github.io/OpenCore-Legacy-Patcher/TROUBLESHOOT-APP.html) under **System version mismatch error when root patching**. Check separate compatibility notes if you use OCLP-Plus.
+4. After restarting, confirm the build again. Retry **Post-Install Root Patch** only with a patcher that supports that build.
 
-3. ⁠Reboot 
+My original workaround involved Safe Mode and manually clearing update data. Recursive deletion can remove files needed by an unfinished update. Use the documented recovery procedure for your patcher instead.
 
-4. ⁠Run latest OCLP → Post-Install Root Patch → Apply as usual.
+<img width="428" height="591" alt="Screenshot" src="https://github.com/user-attachments/assets/601a1641-d427-421b-8c1b-bb331e456165" />
 
-Run OCPL-Plus completely and the patch will be applied correctly. Once restarted, the system will be fully functional.
-
-<img width="428" height="591" alt="Captura de pantalla 2026-04-27 a las 12 35 31" src="https://github.com/user-attachments/assets/601a1641-d427-421b-8c1b-bb331e456165" />
-
-  ⁃	SystemVersion.plist build version mismatch: found 12.6
-(21G115), expected 26.4.1 (25E253)
-
-
-<img width="581" height="819" alt="Captura de pantalla 2026-04-28 a las 11 26 37" src="https://github.com/user-attachments/assets/57ab9311-ef3c-49f9-90e3-cdb54dd95154" />
-
+<img width="581" height="819" alt="Screenshot" src="https://github.com/user-attachments/assets/57ab9311-ef3c-49f9-90e3-cdb54dd95154" />
